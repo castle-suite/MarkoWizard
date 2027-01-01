@@ -4,15 +4,15 @@
 name: MarkoWizard
 tagline: portfolio optimization in your browser
 class: wizard
-url: https://www.gustavofurtado.com/MarkoWizard/
+url: https://castle.dev.br/MarkoWizard/
 icon: docs/assets/icon.png
 icon_alt: "MarkoWizard icon: a wizard with a staff under a full moon"
 favicon: docs/assets/favicon.png
 card: docs/assets/readme-banner.webp
 links:
   start: docs/web-app/
-  source: https://github.com/GusFurtado/MarkoWizard
-  releases: https://github.com/GusFurtado/MarkoWizard/releases
+  source: https://github.com/castle-suite/MarkoWizard
+  releases: https://github.com/castle-suite/MarkoWizard/releases
 labels:
   start_close: Run the web app
 hero:

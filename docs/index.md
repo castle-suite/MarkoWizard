@@ -15,8 +15,8 @@ window, and read the report in the browser. It runs from a small Docker image.
 [![PyPI](https://img.shields.io/pypi/v/markowizard)](https://pypi.org/project/markowizard/)
 [![Python versions](https://img.shields.io/pypi/pyversions/markowizard)](https://pypi.org/project/markowizard/)
 [![Downloads](https://static.pepy.tech/badge/markowizard/month)](https://pepy.tech/projects/markowizard)
-[![CI](https://github.com/GusFurtado/MarkoWizard/actions/workflows/ci.yml/badge.svg)](https://github.com/GusFurtado/MarkoWizard/actions/workflows/ci.yml)
-[![License](https://img.shields.io/pypi/l/markowizard)](https://github.com/GusFurtado/MarkoWizard/blob/main/LICENSE)
+[![CI](https://github.com/castle-suite/MarkoWizard/actions/workflows/ci.yml/badge.svg)](https://github.com/castle-suite/MarkoWizard/actions/workflows/ci.yml)
+[![License](https://img.shields.io/pypi/l/markowizard)](https://github.com/castle-suite/MarkoWizard/blob/main/LICENSE)
 
 ## Features
 
