@@ -1,8 +1,8 @@
 site_name: MarkoWizard
 site_description: A modern Python library for Markowitz portfolio optimization and analysis.
-site_url: https://www.gustavofurtado.com/MarkoWizard/docs/
-repo_url: https://github.com/GusFurtado/MarkoWizard
-repo_name: GusFurtado/MarkoWizard
+site_url: https://castle.dev.br/MarkoWizard/docs/
+repo_url: https://github.com/castle-suite/MarkoWizard
+repo_name: castle-suite/MarkoWizard
 edit_uri: edit/main/docs/
 
 extra_css:

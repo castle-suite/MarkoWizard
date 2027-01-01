@@ -47,10 +47,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://www.gustavofurtado.com/MarkoWizard/"
-Repository = "https://github.com/GusFurtado/MarkoWizard"
-Documentation = "https://www.gustavofurtado.com/MarkoWizard/docs/"
-Issues = "https://github.com/GusFurtado/MarkoWizard/issues"
+Homepage = "https://castle.dev.br/MarkoWizard/"
+Repository = "https://github.com/castle-suite/MarkoWizard"
+Documentation = "https://castle.dev.br/MarkoWizard/docs/"
+Issues = "https://github.com/castle-suite/MarkoWizard/issues"
 
 [tool.setuptools.packages.find]
 include = ["markowizard*"]

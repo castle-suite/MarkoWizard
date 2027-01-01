@@ -17,7 +17,7 @@ docker run -p 8000:8000 ghcr.io/gusfurtado/markowizard:latest
 ## From a clone
 
 ```bash
-git clone https://github.com/GusFurtado/MarkoWizard
+git clone https://github.com/castle-suite/MarkoWizard
 cd MarkoWizard
 uv run --with-requirements backend/requirements.txt uvicorn backend.main:app --port 8000
 ```

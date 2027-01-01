@@ -3,7 +3,7 @@
 ## License
 
 MarkoWizard is released under the
-[MIT License](https://github.com/GusFurtado/MarkoWizard/blob/main/LICENSE).
+[MIT License](https://github.com/castle-suite/MarkoWizard/blob/main/LICENSE).
 
 ## Credits
 
@@ -19,7 +19,7 @@ The web app runs on [FastAPI](https://fastapi.tiangolo.com) and
 The project uses [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/GusFurtado/MarkoWizard
+git clone https://github.com/castle-suite/MarkoWizard
 cd MarkoWizard
 uv sync
 ```
@@ -59,7 +59,7 @@ behaviour changes, and describe what changed and why.
 
 MarkoWizard started as *Diversificador*, a portfolio-analysis web app built with
 [Dash](https://dash.plotly.com/). That app is no longer maintained, but it is preserved on the
-[`dash-deprecated`](https://github.com/GusFurtado/MarkoWizard/tree/dash-deprecated) branch.
+[`dash-deprecated`](https://github.com/castle-suite/MarkoWizard/tree/dash-deprecated) branch.
 
 The container images for v0.1.0 to v0.2.1 were published as
 `ghcr.io/outliersanalytics/markowizard`. Since v0.3.0 the image is
