@@ -26,12 +26,12 @@ Please make sure both pass before opening a pull request.
 
 ## Scope
 
-`markowizard/` is the installable library — keep it dependency-light and free of
-web/UI concerns. The web application under `backend/` and `frontend/` is not part
+`python/markowizard/` is the installable library — keep it dependency-light and free of
+web/UI concerns. The web application under `server/` and `web/` is not part
 of the published package; run it with:
 
 ```bash
-uv run --with-requirements backend/requirements.txt uvicorn backend.main:app --port 8000
+uv run --with-requirements server/requirements.txt uvicorn server.main:app --port 8000
 ```
 
 ## Building the docs
@@ -39,7 +39,7 @@ uv run --with-requirements backend/requirements.txt uvicorn backend.main:app --p
 The docs site (https://castle.dev.br/MarkoWizard/docs/) is built with
 [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and
 [mkdocstrings](https://mkdocstrings.github.io/) from `docs/` + docstrings in
-`markowizard/`. Preview locally with:
+`python/markowizard/`. Preview locally with:
 
 ```bash
 uv run --group docs mkdocs serve

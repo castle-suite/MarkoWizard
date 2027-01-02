@@ -38,7 +38,7 @@ const UNIVERSE = [
 
 const DEFAULT_SEL = [];
 
-// Same ticker pattern the backend validates against (markowizard/data.py's
+// Same ticker pattern the backend validates against (python/markowizard/data.py's
 // _TICKER_PATTERN) — checked here too so a malformed ticker gets an inline
 // message instead of a round trip to /api/analyze just to find out.
 const TICKER_PATTERN = /^[A-Z0-9.-]+$/;

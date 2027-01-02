@@ -6,7 +6,7 @@ on:
     paths:
       - "docs/**"
       - "landing/index.html"
-      - "markowizard/**"
+      - "python/**"
       - "mkdocs.yml"
       - "uv.lock"
       - ".github/workflows/docs.yml"

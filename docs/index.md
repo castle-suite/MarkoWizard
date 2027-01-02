@@ -52,5 +52,5 @@ window, and read the report in the browser. It runs from a small Docker image.
 | [`visualization`](reference/visualization.md) | Plotly charts (efficient frontier, pie, CAL, correlation) |
 | [`data`](reference/data.md) | Market-data fetching and monthly-return helpers (yfinance) |
 
-The web app (`backend/`, `frontend/`) lives in the repository but is not part of the
+The web app (`server/`, `web/`) lives in the repository but is not part of the
 installable package: see [Web Application](web-app.md).

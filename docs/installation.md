@@ -13,6 +13,6 @@ Requires Python 3.11.5+.
 
 ## Web application
 
-The interactive web UI (`backend/` + `frontend/`) is **not part of the PyPI
+The interactive web UI (`server/` + `web/`) is **not part of the PyPI
 package** — see [Web Application](web-app.md) for how to run it from a clone
 or via Docker.
