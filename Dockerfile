@@ -19,15 +19,15 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-install-project
 
 # 2. The library itself, installed non-editable so it lands in site-packages
-COPY markowizard/ markowizard/
+COPY python/ python/
 COPY README.md ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-editable
 
 # 3. Web-server dependencies (not part of the published library)
-COPY backend/requirements.txt ./backend/requirements.txt
+COPY server/requirements.txt ./server/requirements.txt
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv pip install --python /app/.venv/bin/python -r backend/requirements.txt
+    uv pip install --python /app/.venv/bin/python -r server/requirements.txt
 
 # --- Runtime stage ---
 FROM python:${PYTHON_VERSION}-slim
@@ -36,8 +36,8 @@ WORKDIR /app
 RUN groupadd --system app && useradd --system --gid app --home-dir /app app
 
 COPY --from=builder --chown=app:app /app/.venv /app/.venv
-COPY --chown=app:app backend/ ./backend/
-COPY --chown=app:app frontend/ ./frontend/
+COPY --chown=app:app server/ ./server/
+COPY --chown=app:app web/ ./web/
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
@@ -48,4 +48,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=2)"
 
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "server.main:app", "--host", "0.0.0.0", "--port", "8000"]

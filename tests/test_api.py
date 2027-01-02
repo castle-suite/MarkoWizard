@@ -1,4 +1,4 @@
-"""Tests for the FastAPI web service (`backend/`).
+"""Tests for the FastAPI web service (`server/`).
 
 The market-data fetch is mocked, so these run offline; everything downstream
 of the fetch (returns, optimization, CAL, serialization) exercises the real code.
@@ -11,8 +11,8 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.main import app
 from markowizard.data import compute_monthly_returns
+from server.main import app
 
 TICKERS = ["AAA", "BBB", "CCC"]
 
@@ -45,7 +45,7 @@ def test_root_serves_frontend(client: TestClient) -> None:
 
 
 def test_analyze_happy_path(client: TestClient, fake_prices: pd.DataFrame) -> None:
-    with patch("backend.router.fetch_prices", return_value=fake_prices) as fetch:
+    with patch("server.router.fetch_prices", return_value=fake_prices) as fetch:
         resp = client.post(
             "/api/analyze",
             json={"tickers": TICKERS, "period": "3y", "risk_free_rate": 0.004},
@@ -81,7 +81,7 @@ def test_analyze_happy_path(client: TestClient, fake_prices: pd.DataFrame) -> No
 
 def test_analyze_reports_missing_tickers(client: TestClient, fake_prices: pd.DataFrame) -> None:
     partial = fake_prices.drop(columns=["CCC"])
-    with patch("backend.router.fetch_prices", return_value=partial):
+    with patch("server.router.fetch_prices", return_value=partial):
         resp = client.post("/api/analyze", json={"tickers": TICKERS})
 
     assert resp.status_code == 400
@@ -94,7 +94,7 @@ def test_analyze_rejects_empty_tickers(client: TestClient) -> None:
 
 
 def test_analyze_wraps_fetch_errors(client: TestClient) -> None:
-    with patch("backend.router.fetch_prices", side_effect=RuntimeError("yfinance down")):
+    with patch("server.router.fetch_prices", side_effect=RuntimeError("yfinance down")):
         resp = client.post("/api/analyze", json={"tickers": TICKERS})
 
     assert resp.status_code == 500

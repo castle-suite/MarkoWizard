@@ -3,9 +3,9 @@
 .gitignore
 
 # Python
-__pycache__/
-*.py[cod]
-*.egg-info/
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
 dist/
 build/
 

@@ -18,8 +18,8 @@ try:
 except PackageNotFoundError:  # pragma: no cover
     _VERSION = "0.0.0"
 
-# Path to the frontend directory (relative to this file)
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+# Path to the web directory (relative to this file)
+WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
 def create_app() -> FastAPI:
@@ -43,11 +43,11 @@ def create_app() -> FastAPI:
     app.include_router(router, prefix="/api")
 
     # Serve static frontend files
-    if FRONTEND_DIR.is_dir():
-        app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
-        logger.info("Serving frontend from %s", FRONTEND_DIR)
+    if WEB_DIR.is_dir():
+        app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
+        logger.info("Serving frontend from %s", WEB_DIR)
     else:
-        logger.warning("Frontend directory not found at %s", FRONTEND_DIR)
+        logger.warning("Web directory not found at %s", WEB_DIR)
 
     return app
 
@@ -61,7 +61,7 @@ def run() -> None:
 
     host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8000"))
-    uvicorn.run("backend.main:app", host=host, port=port, reload=False)
+    uvicorn.run("server.main:app", host=host, port=port, reload=False)
 
 
 if __name__ == "__main__":

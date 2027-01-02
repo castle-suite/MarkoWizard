@@ -1,7 +1,7 @@
 # Web Application
 
-An interactive web UI (FastAPI + a single-page frontend) lives in `backend/` and
-`frontend/`. It is **not part of the PyPI package** — run it from the container
+An interactive web UI (FastAPI + a single-page frontend) lives in `server/` and
+`web/`. It is **not part of the PyPI package** — run it from the container
 image or a clone.
 
 The pages come in six color themes (Violet Wizard by default), each light and dark,
@@ -19,7 +19,7 @@ docker run -p 8000:8000 ghcr.io/gusfurtado/markowizard:latest
 ```bash
 git clone https://github.com/castle-suite/MarkoWizard
 cd MarkoWizard
-uv run --with-requirements backend/requirements.txt uvicorn backend.main:app --port 8000
+uv run --with-requirements server/requirements.txt uvicorn server.main:app --port 8000
 ```
 
 Open [http://localhost:8000](http://localhost:8000) — the app auto-submits with

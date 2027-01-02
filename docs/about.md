@@ -33,12 +33,12 @@ uv run ruff check      # lint
 uv run ruff format     # format
 ```
 
-`markowizard/` is the installable library: keep it dependency-light and free of web or UI
-concerns. The web app under `backend/` and `frontend/` is not part of the published package;
+`python/markowizard/` is the installable library: keep it dependency-light and free of web or UI
+concerns. The web app under `server/` and `web/` is not part of the published package;
 run it with:
 
 ```bash
-uv run --with-requirements backend/requirements.txt uvicorn backend.main:app --port 8000
+uv run --with-requirements server/requirements.txt uvicorn server.main:app --port 8000
 ```
 
 This site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
@@ -50,7 +50,7 @@ uv run --group docs mkdocs serve
 ```
 
 It publishes to GitHub Pages on every push to `main` that touches `docs/`, `mkdocs.yml` or
-`markowizard/`.
+`python/`.
 
 For pull requests: branch off `main` and keep changes focused, add or update tests for
 behaviour changes, and describe what changed and why.
