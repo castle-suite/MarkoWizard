@@ -11,7 +11,7 @@ the mode follows the system.
 ## Using Docker
 
 ```bash
-docker run -p 8000:8000 ghcr.io/gusfurtado/markowizard:latest
+docker run -p 8000:8000 ghcr.io/castle-suite/markowizard:latest
 ```
 
 ## From a clone
@@ -22,8 +22,8 @@ cd MarkoWizard
 uv run --with-requirements server/requirements.txt uvicorn server.main:app --port 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000) — the app auto-submits with
-default tickers on load.
+Open [http://localhost:8000](http://localhost:8000), add at least two tickers and run the
+analysis. On a phone, there's also an [Android app](android.md).
 
 ## API
 

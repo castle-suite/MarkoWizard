@@ -40,6 +40,7 @@ window, and read the report in the browser. It runs from a small Docker image.
 - [Installation](installation.md): install the library or run the web app
 - [Quick Start](quickstart.md): optimize a portfolio in a few lines of Python
 - [Web Application](web-app.md): run the interactive report locally or with Docker
+- [Android app](android.md): the web app on your phone
 - [API Reference](reference/core.md): every public function and class
 - [About](about.md): license, credits, contributing and the project's history
 

@@ -62,5 +62,6 @@ MarkoWizard started as *Diversificador*, a portfolio-analysis web app built with
 [`dash-deprecated`](https://github.com/castle-suite/MarkoWizard/tree/dash-deprecated) branch.
 
 The container images for v0.1.0 to v0.2.1 were published as
-`ghcr.io/outliersanalytics/markowizard`. Since v0.3.0 the image is
-`ghcr.io/gusfurtado/markowizard`.
+`ghcr.io/outliersanalytics/markowizard`. v0.3.0 and
+v0.3.1 are `ghcr.io/gusfurtado/markowizard`, and since v0.4.0 the image is
+`ghcr.io/castle-suite/markowizard`.
