@@ -125,6 +125,17 @@ var THEME = (function (app, defaultTheme) {
       list.appendChild(b);
     });
     pop.appendChild(list);
+    // In the Android app (android/), the one other setting: which server it shows.
+    if (window.castleApp) {
+      var server = el('div', 'theme-pop__server');
+      server.appendChild(el('div', 'theme-pop__title', 'Server'));
+      server.appendChild(el('div', 'theme-pop__address', location.host + location.pathname.replace(/\/$/, '')));
+      var change = el('button', 'btn btn-secondary btn-block', 'Change server');
+      change.type = 'button';
+      change.addEventListener('click', function () { close(); window.castleApp.changeServer(); });
+      server.appendChild(change);
+      pop.appendChild(server);
+    }
   }
 
   function picker(button) {
@@ -144,6 +155,11 @@ var THEME = (function (app, defaultTheme) {
     document.addEventListener('mousedown', onOutside, true);
     document.addEventListener('keydown', onKey, true);
   }
+
+  // The Android app's back button closes the picker, as Escape does.
+  window.addEventListener('castle:back', function (e) {
+    if (open) { e.preventDefault(); close(); }
+  });
 
   apply();
   return { current: current, mode: mode, isDark: isDark, apply: apply, picker: picker };

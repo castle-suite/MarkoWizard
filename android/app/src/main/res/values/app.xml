@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What makes this the MarkoWizard app; everything else is shared by the Castle apps.
+     app_name is also how a server is recognized: its page's title starts with it. -->
+<resources>
+    <string name="app_name" translatable="false">MarkoWizard</string>
+    <color name="background">#F9F9F7</color>
+    <color name="accent">#6A2B8F</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="bar">#26222C</color>
+    <color name="on_bar">#F7F6FA</color>
+    <color name="bar_action">#CE79F5</color>
+    <color name="icon_background">#6A2B8F</color>
+</resources>

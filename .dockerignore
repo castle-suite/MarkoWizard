@@ -23,3 +23,8 @@ Thumbs.db
 
 # Tests
 tests/
+
+# Not part of the image
+android/
+landing/
+docs/
