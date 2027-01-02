@@ -766,6 +766,13 @@ input[type="range"]:hover::-moz-range-thumb {
   }
 }
 
+/* On a phone the controls are as wide as the report under them. */
+@media (max-width: 640px) {
+  .mw-rail {
+    max-width: none;
+  }
+}
+
 .mw-report {
   flex: 999 1 660px;
   min-width: 0;

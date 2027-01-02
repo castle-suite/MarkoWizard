@@ -136,7 +136,9 @@ var THEME = (function (app, defaultTheme) {
     document.body.appendChild(pop);
     var r = button.getBoundingClientRect();
     pop.style.top = Math.round(r.bottom + 6) + 'px';
-    pop.style.right = Math.max(8, Math.round(document.documentElement.clientWidth - r.right)) + 'px';
+    // Under the button, but never past either side of the screen.
+    var width = document.documentElement.clientWidth;
+    pop.style.right = Math.max(8, Math.min(Math.round(width - r.right), width - 8 - pop.offsetWidth)) + 'px';
     button.setAttribute('aria-expanded', 'true');
     open = { pop: pop, button: button };
     document.addEventListener('mousedown', onOutside, true);
