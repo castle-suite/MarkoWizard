@@ -34,3 +34,22 @@ jobs:
       - run: uv sync --frozen
       - run: uv run --frozen ruff check
       - run: uv run --frozen ruff format --check
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      # The release build is the one that's shrunk, so it's built too, unsigned.
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: markowizard-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -44,6 +44,14 @@ def test_root_serves_frontend(client: TestClient) -> None:
     assert "text/html" in resp.headers["content-type"]
 
 
+def test_an_updated_frontend_is_noticed(client: TestClient) -> None:
+    resp = client.get("/app.js")
+    assert resp.headers["cache-control"] == "no-cache"
+    again = client.get("/app.js", headers={"If-None-Match": resp.headers["etag"]})
+    assert again.status_code == 304
+    assert again.headers["cache-control"] == "no-cache"
+
+
 def test_analyze_happy_path(client: TestClient, fake_prices: pd.DataFrame) -> None:
     with patch("server.router.fetch_prices", return_value=fake_prices) as fetch:
         resp = client.post(

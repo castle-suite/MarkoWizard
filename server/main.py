@@ -4,9 +4,11 @@ import logging
 import os
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 
 from .router import router
@@ -20,6 +22,16 @@ except PackageNotFoundError:  # pragma: no cover
 
 # Path to the web directory (relative to this file)
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
+
+
+class WebFiles(StaticFiles):
+    """The web app, always checked for a newer version (a 304 when there's none). Left to
+    guess, browsers keep the old scripts for days after an update."""
+
+    def file_response(self, *args: Any, **kwargs: Any) -> Response:
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
 
 
 def create_app() -> FastAPI:
@@ -44,7 +56,7 @@ def create_app() -> FastAPI:
 
     # Serve static frontend files
     if WEB_DIR.is_dir():
-        app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
+        app.mount("/", WebFiles(directory=str(WEB_DIR), html=True), name="web")
         logger.info("Serving frontend from %s", WEB_DIR)
     else:
         logger.warning("Web directory not found at %s", WEB_DIR)

@@ -979,7 +979,7 @@ function assetStatsSectionHtml(result) {
   const p = selectedPortfolio();
   const rf = rfOf(state.appliedRfIdx);
   const statsByTicker = Object.fromEntries((result.asset_statistics || []).map((a) => [a.ticker, a]));
-  const cols = "104px minmax(0,1fr) 124px 104px 136px 96px";
+  const cols = "104px minmax(96px,1fr) 124px 104px 136px 96px";
 
   const rows = result.tickers
     .map((t, k) => {
@@ -1006,7 +1006,7 @@ function assetStatsSectionHtml(result) {
       <p class="text-muted mw-section-lede">What the optimizer was given. A high standalone Sharpe does not guarantee
         a large weight — covariance decides.</p>
       <div class="card elev-sm mw-table">
-        <div class="mw-table__inner" style="min-width:620px">
+        <div class="mw-table__inner" style="min-width:740px">
           <div class="mw-grid-row mw-grid-row--head" style="grid-template-columns:${cols}">
             <span>Asset</span><span>Name</span><span style="text-align:right">Expected return</span><span style="text-align:right">Volatility</span><span style="text-align:right">Sharpe, standalone</span><span style="text-align:right">Weight</span>
           </div>
