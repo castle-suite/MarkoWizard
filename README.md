@@ -31,7 +31,7 @@ pip install markowizard
 - **`CapitalAllocator`**: the capital allocation line, mixing a risky portfolio with a risk-free asset.
 - **`markowizard.visualization`**: Plotly charts for the frontier, allocation, CAL, correlations and prices.
 - **`markowizard.data`**: helpers to download prices with yfinance and compute returns.
-- **Web app**: a FastAPI backend with an interactive frontend, available as a Docker image ([docs](https://castle.dev.br/MarkoWizard/docs/web-app/)).
+- **Web app**: a FastAPI backend with an interactive frontend, available as a Docker image ([docs](https://castle.dev.br/MarkoWizard/docs/web-app/)), with an [Android app](https://castle.dev.br/MarkoWizard/docs/android/).
 
 See the [quick start](https://castle.dev.br/MarkoWizard/docs/quickstart/) and the
 [API reference](https://castle.dev.br/MarkoWizard/docs/reference/core/).

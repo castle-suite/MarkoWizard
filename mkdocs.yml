@@ -41,6 +41,7 @@ nav:
   - Installation: installation.md
   - Quick Start: quickstart.md
   - Web Application: web-app.md
+  - Android app: android.md
   - API Reference:
       - core: reference/core.md
       - allocation: reference/allocation.md

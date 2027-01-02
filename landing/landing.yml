@@ -21,7 +21,7 @@ hero:
     Pick a few stocks or funds and a history window. MarkoWizard downloads their prices,
     finds the mix with the best return for its risk, and explains it in a report you can
     explore.
-  note: Free and open source · Also a Python library
+  note: Free and open source · Also a Python library and an Android app
   shots:
     - src: docs/assets/screenshot-overview.webp
       alt: Five assets, the report's headline numbers and the efficient frontier
